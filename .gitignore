@@ -1,0 +1,23 @@
+venv/
+env/
+*.pyc
+__pycache__/
+
+# Модели
+*.pt
+*.pth
+*.task
+*.onnx
+
+# Данные
+data/
+*.npy
+*.mp4
+*.avi
+
+# IDE
+.vscode/
+.idea/
+
+# Системные файлы
+.DS_Store

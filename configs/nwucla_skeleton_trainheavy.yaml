@@ -1,0 +1,54 @@
+project:
+  name: action-recognition-rgbd
+  seed: 42
+
+dataset:
+  name: nwucla
+  root_dir: data/raw/nwucla/multiview_action
+  manifest_dir: data/manifests
+  subset_name: nwucla_skeleton_trainheavy
+  modalities:
+    - skeleton
+  clip_length: 20
+  frame_stride: 2
+  image_size: 128
+  resize_scale: 1.0
+  random_horizontal_flip_prob: 0.5
+  color_jitter_strength: 0.0
+  depth_max_value: 4000.0
+  temporal_jitter: true
+  num_workers: 0
+
+model:
+  variant: skeleton
+  num_classes: 10
+  base_channels: 32
+  temporal_hidden_dim: 192
+  dropout: 0.3
+  fusion_mode: concat
+
+training:
+  device: cuda
+  batch_size: 64
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  mixed_precision: true
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  early_stopping_patience: 8
+  label_smoothing: 0.02
+  gradient_clip_norm: 1.0
+
+evaluation:
+  metrics:
+    - top1_accuracy
+    - macro_f1
+    - params
+    - flops
+    - latency_ms
+
+paths:
+  checkpoints_dir: artifacts/skeleton_trainheavy/checkpoints
+  reports_dir: artifacts/skeleton_trainheavy/reports
+  plots_dir: artifacts/skeleton_trainheavy/plots

@@ -1,0 +1,48 @@
+project:
+  name: action-recognition-rgbd
+  seed: 42
+
+dataset:
+  name: nwucla
+  root_dir: data/raw/nwucla/multiview_action
+  manifest_dir: data/manifests
+  subset_name: nwucla_meaningful
+  modalities:
+    - rgb
+    - depth
+  clip_length: 8
+  frame_stride: 2
+  image_size: 112
+  num_workers: 0
+
+model:
+  variant: rgbd_two_branch
+  num_classes: 10
+  base_channels: 16
+  temporal_hidden_dim: 64
+  dropout: 0.2
+  fusion_mode: concat
+
+training:
+  device: cuda
+  batch_size: 8
+  epochs: 6
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  mixed_precision: true
+  scheduler_factor: 0.5
+  scheduler_patience: 2
+  early_stopping_patience: 4
+
+evaluation:
+  metrics:
+    - top1_accuracy
+    - macro_f1
+    - params
+    - flops
+    - latency_ms
+
+paths:
+  checkpoints_dir: artifacts/meaningful/checkpoints
+  reports_dir: artifacts/meaningful/reports
+  plots_dir: artifacts/meaningful/plots

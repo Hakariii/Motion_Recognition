@@ -1,0 +1,55 @@
+project:
+  name: action-recognition-rgbd
+  seed: 42
+
+dataset:
+  name: nwucla
+  root_dir: data/raw/nwucla/multiview_action
+  manifest_dir: data/manifests
+  subset_name: nwucla_trainheavy_fast
+  modalities:
+    - rgb
+    - depth
+  clip_length: 12
+  frame_stride: 4
+  image_size: 128
+  resize_scale: 1.15
+  random_horizontal_flip_prob: 0.5
+  color_jitter_strength: 0.15
+  depth_max_value: 4000.0
+  temporal_jitter: true
+  num_workers: 0
+
+model:
+  variant: rgbd_two_branch
+  num_classes: 10
+  base_channels: 24
+  temporal_hidden_dim: 96
+  dropout: 0.3
+  fusion_mode: concat
+
+training:
+  device: cuda
+  batch_size: 16
+  epochs: 16
+  learning_rate: 0.0008
+  weight_decay: 0.0005
+  mixed_precision: true
+  scheduler_factor: 0.5
+  scheduler_patience: 2
+  early_stopping_patience: 6
+  label_smoothing: 0.05
+  gradient_clip_norm: 1.0
+
+evaluation:
+  metrics:
+    - top1_accuracy
+    - macro_f1
+    - params
+    - flops
+    - latency_ms
+
+paths:
+  checkpoints_dir: artifacts/trainheavy_fast/checkpoints
+  reports_dir: artifacts/trainheavy_fast/reports
+  plots_dir: artifacts/trainheavy_fast/plots

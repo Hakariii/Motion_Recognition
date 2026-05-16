@@ -1,0 +1,17 @@
+# Install torch and torchvision separately with the wheel index that matches
+# your CUDA or CPU environment.
+
+numpy
+pandas
+opencv-python
+scikit-learn
+matplotlib
+seaborn
+PyYAML
+tqdm
+rich
+einops
+thop
+pillow
+pytest
+ultralytics

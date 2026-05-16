@@ -1,0 +1,48 @@
+project:
+  name: action-recognition-rgbd
+  seed: 42
+
+dataset:
+  name: unresolved_rgbd_dataset
+  root_dir: data/raw
+  manifest_dir: data/manifests
+  subset_name: dev_small
+  modalities:
+    - rgb
+    - depth
+  clip_length: 16
+  frame_stride: 2
+  image_size: 160
+  num_workers: 0
+
+model:
+  variant: rgbd_two_branch
+  num_classes: 0
+  base_channels: 32
+  temporal_hidden_dim: 128
+  dropout: 0.2
+  fusion_mode: concat
+
+training:
+  device: cuda
+  batch_size: 8
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  mixed_precision: true
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  early_stopping_patience: 8
+
+evaluation:
+  metrics:
+    - top1_accuracy
+    - macro_f1
+    - params
+    - flops
+    - latency_ms
+
+paths:
+  checkpoints_dir: artifacts/checkpoints
+  reports_dir: artifacts/reports
+  plots_dir: artifacts/plots

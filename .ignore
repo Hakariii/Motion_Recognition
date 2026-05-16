@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.tmp/
+.pytest_tmp/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+pytest-cache-files-*/
+tests/.runtime/
+artifacts/
+data/raw/
+data/processed/
+data/external_pose/
+*.pt
+*.pth
+*.onnx
+*.npy
